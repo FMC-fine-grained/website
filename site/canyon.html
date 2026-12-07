@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canyon Fire simulations</title><meta name="description" content="Fine Grained Fuel Moisture Prediction with Satellite Image Encoders">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="in"><a class="brand" href="index.html">Fine-grained fuel moisture</a><nav><a href="index.html">Poster</a><a href="maps.html">Daily maps 2025</a><a href="canyon.html" class=on>Canyon Fire</a><a href="index.html#evaluation">Evaluation</a><a href="index.html#cite">Cite</a></nav></div></header>
+<main>
+<h2 style="margin-top:8px">2025 Canyon Fire: WRF-Fire with three fuel moisture inputs</h2>
+<p class="note">Every frame of the three runs on the poster, kept in step: our 7 Aug map, NCAR's 7 Aug map and WRF-Fire's
+default 8 %. Each frame shows the fire on terrain (left) and over the run's own dead fuel moisture (right); the blue line is
+the CAL FIRE final perimeter. Last frame in 4K: <a href="assets/canyon/ours/final_4k.webp">Our map, 7 Aug</a> &middot; <a href="assets/canyon/ncar/final_4k.webp">NCAR map, 7 Aug</a> &middot; <a href="assets/canyon/wrf_default_8/final_4k.webp">WRF default 8 %</a>.</p>
+<div class="viewer"><div class="controls"><button id="play">Play</button><span class="lbl" id="lbl"></span>
+<input type="range" id="f" min="0" max="116" value="116"></div>
+<div class="runs"><div><h4>Our map, 7 Aug</h4><img id="r0" alt="Our map, 7 Aug" style="width:100%"></div><div><h4>NCAR map, 7 Aug</h4><img id="r1" alt="NCAR map, 7 Aug" style="width:100%"></div><div><h4>WRF default 8 %</h4><img id="r2" alt="WRF default 8 %" style="width:100%"></div></div></div>
+<script>
+const K=["ours", "ncar", "wrf_default_8"],s=document.getElementById('f'),lb=document.getElementById('lbl'),N=117;
+const p=i=>String(i).padStart(4,'0');
+function show(i){K.forEach((k,j)=>document.getElementById('r'+j).src='assets/canyon/'+k+'/'+p(i)+'.webp');lb.textContent='Frame '+(i+1)+' / '+N;
+ if(i+1<N)K.forEach(k=>new Image().src='assets/canyon/'+k+'/'+p(i+1)+'.webp');}
+s.oninput=()=>show(+s.value);let T=null;
+document.getElementById('play').onclick=e=>{if(T){clearInterval(T);T=null;e.target.textContent='Play';}
+ else{if(+s.value>=N-1)s.value=0;T=setInterval(()=>{if(+s.value>=N-1){clearInterval(T);T=null;e.target.textContent='Play';return}
+ s.value=+s.value+1;show(+s.value)},250);e.target.textContent='Pause';}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){s.value=Math.min(N-1,+s.value+1);show(+s.value)}
+ if(e.key==='ArrowLeft'){s.value=Math.max(0,+s.value-1);show(+s.value)}});show(+s.value);
+</script>
+<h2>7 Aug 2025: the map behind our run</h2>
+<div class="grid2"><figure style="max-width:460px"><img src="assets/aug7/aug7_map.png" alt="Our 10-hour dead fuel moisture map, 7 Aug 2025">
+<figcaption>Our 10-hour dead fuel moisture on 7 Aug 2025, the Canyon Fire's first day; the box marks the fire area.</figcaption></figure>
+<figure><img src="assets/maps/live/0807.webp" alt="Live fuel moisture, 7 Aug 2025"><figcaption>Live fuel moisture on the same day.</figcaption></figure></div>
+<div class="cite" id="cite"><b>Using these maps, figures or frames?</b> Please cite:<br>
+<span id="apa">Egan, W. B., Kumar, U., Brady, R., Xiong, J., & Elhami-Khorasani, N. (2026). <i>Fine Grained Fuel Moisture Prediction with Satellite Image Encoders</i> [Poster, maps and simulation outputs]. Zenodo. (DOI pending)</span>
+<details><summary>BibTeX</summary><pre id="bib">@misc{egan2026finegrained,
+  title     = {Fine Grained Fuel Moisture Prediction with Satellite Image Encoders},
+  author    = {Willa B. Egan and Utkarsh Kumar and Rachael Brady and Jinjun Xiong and Negar Elhami-Khorasani},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Poster, maps and simulation outputs. Licence CC BY 4.0}
+}
+</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText)">Copy BibTeX</button></details>
+<div class="note">Licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The archived files on Zenodo are available on request.</div></div>
+<div class="foot">&copy; 2026 Egan, Kumar, Brady, Xiong, Elhami-Khorasani &middot; DOI pending<br>All images on this site are watermarked and listed with their SHA-256 checksums in
+<a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse is welcome with
+attribution, as in the citation above.</div></main></body></html>

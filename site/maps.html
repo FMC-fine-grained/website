@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily maps 2025</title><meta name="description" content="Fine Grained Fuel Moisture Prediction with Satellite Image Encoders">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="in"><a class="brand" href="index.html">Fine-grained fuel moisture</a><nav><a href="index.html">Poster</a><a href="maps.html" class=on>Daily maps 2025</a><a href="canyon.html">Canyon Fire</a><a href="index.html#evaluation">Evaluation</a><a href="index.html#cite">Cite</a></nav></div></header>
+<main>
+<h2 style="margin-top:8px">Daily maps, 2025</h2>
+<p class="note">Our statewide maps for every day of 2025 (shown at 500 m). Drag the slider, press play, or use the arrow keys.</p>
+<div class="viewer"><div class="controls"><button id="play">Play</button><span class="lbl" id="lbl"></span>
+<input type="range" id="day" min="0" max="364" value="218"></div>
+<div class="pair"><div><h4>Live fuel moisture</h4><img id="live" alt="live fuel moisture" style="width:100%"></div>
+<div><h4>10-hour dead fuel moisture</h4><img id="dead" alt="10-hour dead fuel moisture" style="width:100%"></div></div></div>
+<script>
+const s=document.getElementById('day'),L=document.getElementById('live'),D=document.getElementById('dead'),lb=document.getElementById('lbl');
+const md=i=>{const d=new Date(Date.UTC(2025,0,1+i));return [String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0'),
+ d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})]};
+function show(i){const [k,t]=md(i);L.src='assets/maps/live/'+k+'.webp';D.src='assets/maps/dead10h/'+k+'.webp';lb.textContent=t;
+ for(const j of [i+1,i+2]){if(j<365){const [kk]=md(j);new Image().src='assets/maps/live/'+kk+'.webp';new Image().src='assets/maps/dead10h/'+kk+'.webp';}}}
+s.oninput=()=>show(+s.value);let T=null;
+document.getElementById('play').onclick=e=>{if(T){clearInterval(T);T=null;e.target.textContent='Play';}
+ else{T=setInterval(()=>{s.value=(+s.value+1)%365;show(+s.value)},180);e.target.textContent='Pause';}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){s.value=Math.min(364,+s.value+1);show(+s.value)}
+ if(e.key==='ArrowLeft'){s.value=Math.max(0,+s.value-1);show(+s.value)}});show(+s.value);
+</script>
+<div class="cite" id="cite"><b>Using these maps, figures or frames?</b> Please cite:<br>
+<span id="apa">Egan, W. B., Kumar, U., Brady, R., Xiong, J., & Elhami-Khorasani, N. (2026). <i>Fine Grained Fuel Moisture Prediction with Satellite Image Encoders</i> [Poster, maps and simulation outputs]. Zenodo. (DOI pending)</span>
+<details><summary>BibTeX</summary><pre id="bib">@misc{egan2026finegrained,
+  title     = {Fine Grained Fuel Moisture Prediction with Satellite Image Encoders},
+  author    = {Willa B. Egan and Utkarsh Kumar and Rachael Brady and Jinjun Xiong and Negar Elhami-Khorasani},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Poster, maps and simulation outputs. Licence CC BY 4.0}
+}
+</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText)">Copy BibTeX</button></details>
+<div class="note">Licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The archived files on Zenodo are available on request.</div></div>
+<div class="foot">&copy; 2026 Egan, Kumar, Brady, Xiong, Elhami-Khorasani &middot; DOI pending<br>All images on this site are watermarked and listed with their SHA-256 checksums in
+<a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse is welcome with
+attribution, as in the citation above.</div></main></body></html>

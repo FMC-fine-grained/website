@@ -1,6 +1,0 @@
-place,lat,lon,tile,elevation_m,slope_deg,fuel,mean,min,max,sd,days_below_5,days_above_15
-North Coast forest (Humboldt),40.90,-123.75,10TDL,865,20,FM10 timber understory,12.37,4.20,30.00,6.72,5,91
-Modoc Plateau sagebrush,41.45,-120.85,10TFL,1313,3,FM5 brush,11.26,4.20,29.00,5.90,26,100
-Sierra Nevada conifer (west of Lake Tahoe),39.00,-120.30,10SGJ,1951,0,FM5 brush,11.83,3.60,30.00,6.87,16,77
-Southern California chaparral (Santa Monica Mtns),34.10,-118.75,11SLT,208,1,FM2 timber grass,8.14,2.80,29.80,4.53,70,26
-Mojave desert scrub (near Joshua Tree),34.05,-116.25,11SNT,1281,21,FM2 timber grass,5.33,2.00,26.20,3.79,225,12

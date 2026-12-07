@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these maps, figures or frames, please cite them as below."
+title: "Fine Grained Fuel Moisture Prediction with Satellite Image Encoders"
+type: dataset
+authors:
+  - family-names: "Egan"
+    given-names: "Willa B."
+  - family-names: "Kumar"
+    given-names: "Utkarsh"
+  - family-names: "Brady"
+    given-names: "Rachael"
+  - family-names: "Xiong"
+    given-names: "Jinjun"
+  - family-names: "Elhami-Khorasani"
+    given-names: "Negar"
+license: CC-BY-4.0
+date-released: "2026-12-07"
