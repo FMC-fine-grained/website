@@ -159,9 +159,9 @@ Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 by a single value across the domain, neglecting variations across space and time. Multispectral data provides useful
 proxies for estimating FMC, and weather and climatology inform its temporal patterning. Existing gridded FMC products,
 like that from the National Centre for Atmospheric Research (NCAR) [1], are used as higher-fidelity simulation inputs.</p>
-<table class="t"><tr><th>Product</th><th>Spatial Resolution (m)</th><th>Temporal Resolution</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
-<tr><td>NCAR [1]</td><td>2,250</td><td>Daily</td><td>VIIRS, ABI</td><td>Both</td><td>CONUS</td></tr>
-<tr class="ours"><td>Our product</td><td>30</td><td>Daily</td><td>HLS</td><td>Both</td><td>California</td></tr></table>
+<table class="t"><tr><th>Product</th><th>Resolution</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
+<tr><td>NCAR [1]</td><td>2250 m, Daily</td><td>VIIRS, ABI</td><td>Both</td><td>CONUS</td></tr>
+<tr class="ours"><td>Our product</td><td>30 m, Daily</td><td>HLS</td><td>Both</td><td>California</td></tr></table>
 
 <h2>Data &amp; model</h2>
 <h3>Data sources</h3>
