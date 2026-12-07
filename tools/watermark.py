@@ -87,7 +87,7 @@ def save(im, dst, quality=90):
     dst.parent.mkdir(parents=True, exist_ok=True)
     c = citation()
     exif = Image.Exif()
-    exif[0x8298] = f"(c) {c['year']} {c['short_authors']}. {c['license']}"   # Copyright
+    exif[0x8298] = f"(c) {c['year']} {c['short_authors'].rstrip('.')}. {c['license']}"   # Copyright
     exif[0x010E] = metadata_text(c)                                          # ImageDescription
     exif[0x013B] = ", ".join(c["authors"])                                    # Artist
     ext = dst.suffix.lower()
