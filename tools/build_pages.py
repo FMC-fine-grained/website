@@ -165,7 +165,7 @@ like that from the National Centre for Atmospheric Research (NCAR) [1], are used
 
 <h2>Data &amp; model</h2>
 <h3>Data sources</h3>
-<table class="t"><tr><th>Source</th><th>Grid</th><th>Variables</th></tr>
+<table class="t"><tr><th>Source</th><th>Resolution</th><th>Variables</th></tr>
 <tr><td><b>HLS v2</b> [2]</td><td>30 m, 2&ndash;3 days</td><td>coastal aerosol, blue, green, red, NIR (narrow), SWIR 1, SWIR 2
 (Landsat B01&ndash;B07; Sentinel-2 B01&ndash;B04, B8A, B11, B12); cloud mask (Fmask); sun angle</td></tr>
 <tr><td><b>HRRR</b> [3]</td><td>3 km, hourly</td><td>temperature, humidity, wind, sunlight, rain</td></tr>
