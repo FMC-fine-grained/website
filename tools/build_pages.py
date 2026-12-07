@@ -89,7 +89,7 @@ figure{margin:18px 0}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{color:var(--muted);font-size:15.5px;margin-top:6px}
 table.t{border-collapse:collapse;width:100%;font-size:16.5px}
-table.t th{color:var(--blue);text-align:left;vertical-align:middle;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
+table.t th{color:var(--blue);text-align:left;vertical-align:top;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
 table.t td{padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--soft)}
 table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(--orange);border-bottom:2px solid var(--orange)}
 .cite{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:16px 20px;margin:20px 0}
@@ -159,7 +159,7 @@ Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 by a single value across the domain, neglecting variations across space and time. Multispectral data provides useful
 proxies for estimating FMC, and weather and climatology inform its temporal patterning. Existing gridded FMC products,
 like that from the National Centre for Atmospheric Research (NCAR) [1], are used as higher-fidelity simulation inputs.</p>
-<table class="t"><tr><th>Product</th><th>Resolution (m)</th><th>Temporal resolution</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
+<table class="t"><tr><th>Product</th><th>Spatial resolution (m)</th><th>Temporal resolution</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
 <tr><td>NCAR [1]</td><td>2,250</td><td>Daily</td><td>VIIRS, ABI</td><td>Both</td><td>CONUS</td></tr>
 <tr class="ours"><td>Our product</td><td>30</td><td>Daily</td><td>HLS</td><td>Both</td><td>California</td></tr></table>
 
