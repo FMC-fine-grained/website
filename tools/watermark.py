@@ -55,7 +55,7 @@ def stamp(img, corner="br", scale=1.0):
 
     # faint diagonal mark, centred
     c = citation()
-    mark = f"\u00a9 {c['year']} {c['short_authors'].split(',')[0]} et al. \u00b7 {c['license']}"
+    mark = f"\u00a9 {c['year']} {c['short_authors']} \u00b7 {c['license']}"
     fm = font(max(14, int(min(w, h) * 0.055)), bold=True)
     tb = d0.textbbox((0, 0), mark, font=fm)
     tile = Image.new("RGBA", (tb[2] - tb[0] + 20, tb[3] - tb[1] + 20), (0, 0, 0, 0))

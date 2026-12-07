@@ -33,11 +33,7 @@ def doi_url():
 
 
 def apa():
-    a = C["authors"]
-    def ini(n):
-        p = n.split()
-        return f"{p[-1]}, " + " ".join(x[0] + "." for x in p[:-1])
-    names = ", ".join(ini(n) for n in a[:-1]) + ", & " + ini(a[-1])
+    names = html.escape(C["short_authors"])          # "Egan, Kumar et al."; BibTeX and CITATION.cff keep every author
     tail = doi_url() or "(DOI pending)"
     return f"{names} ({C['year']}). <i>{html.escape(C['title'])}</i> [Poster, maps and simulation outputs]. Zenodo. {tail}"
 
