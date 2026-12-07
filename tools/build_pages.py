@@ -190,9 +190,7 @@ its mean values also experience a summer drying period.</p>
 <p><b>Daily variations</b> for both are considered reasonable if under 10 percentage points. Variations higher than this
 are explainable by antecedent weather conditions in 98% of cases.</p>
 <figure><a href="assets/evaluation/results.png"><img src="assets/evaluation/results.png" alt="Evaluation: California means and field samples, 2025; day-to-day jumps"></a>
-<figcaption>2025, all fuel classes together. Lines: daily mean over California. Boxes: every FEMS field sample in California
-by month (line: median; box: 25&ndash;75 %; whiskers: 10&ndash;90 %; months with 3 or more samples). Bars: share of our
-map that changed by 10 points or more in one day. Click for the full-resolution figure.</figcaption></figure>
+<figcaption>Click for the full-resolution figure.</figcaption></figure>
 
 <h2>Case study: 2025 Canyon Fire</h2>
 <div class="grid2"><div>
