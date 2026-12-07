@@ -25,10 +25,13 @@ main{max-width:1240px;margin:auto;padding:28px 24px 64px}
 h2{font-size:32px;color:var(--blue);margin:48px 0 10px}
 h3{font-size:23px;color:var(--orange);margin:26px 0 6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.grid2>*{min-width:0}  /* grid items may shrink below their content's width (phones) */
 @media(max-width:900px){.grid2{grid-template-columns:1fr}.hero h1{font-size:32px}}
-figure{margin:18px 0}
+@media(max-width:600px){table.t{font-size:14px}table.t th,table.t td{padding:5px 4px}}
+figure{margin:18px 0;max-width:100%}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{color:var(--muted);font-size:15.5px;margin-top:6px}
+.tw{overflow-x:auto}  /* a wide table scrolls sideways on a phone instead of being cut off */
 table.t{border-collapse:collapse;width:100%;font-size:16.5px}
 table.t th{color:var(--blue);text-align:left;vertical-align:middle;line-height:1.1;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
 table.t td{padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--soft)}

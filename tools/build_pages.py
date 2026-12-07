@@ -84,10 +84,13 @@ main{max-width:1240px;margin:auto;padding:28px 24px 64px}
 h2{font-size:32px;color:var(--blue);margin:48px 0 10px}
 h3{font-size:23px;color:var(--orange);margin:26px 0 6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.grid2>*{min-width:0}  /* grid items may shrink below their content's width (phones) */
 @media(max-width:900px){.grid2{grid-template-columns:1fr}.hero h1{font-size:32px}}
-figure{margin:18px 0}
+@media(max-width:600px){table.t{font-size:14px}table.t th,table.t td{padding:5px 4px}}
+figure{margin:18px 0;max-width:100%}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{color:var(--muted);font-size:15.5px;margin-top:6px}
+.tw{overflow-x:auto}  /* a wide table scrolls sideways on a phone instead of being cut off */
 table.t{border-collapse:collapse;width:100%;font-size:16.5px}
 table.t th{color:var(--blue);text-align:left;vertical-align:middle;line-height:1.1;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
 table.t td{padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--soft)}
@@ -149,6 +152,7 @@ def index():
 Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 <div class="affil"><sup>1</sup>University at Buffalo &nbsp; <sup>2</sup>University of Texas at San Antonio &nbsp;
 <sup>3</sup>The Analytical Moose &nbsp; <sup>*</sup>Corresponding authors</div>
+<div class="affil"><sup>*</sup>willaega@buffalo.edu, utkarsh.kumar@utsa.edu</div>
 <div class="chips"><a class="chip o" href="maps.html">Daily maps, 2025</a><a class="chip o" href="canyon.html">Canyon Fire simulations</a>
 <a class="chip" href="#evaluation">Evaluation</a><a class="chip" href="assets/poster/poster.pdf">Poster (PDF)</a>
 <a class="chip" href="#cite">Cite</a></div></section>
@@ -156,25 +160,28 @@ Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 <div class="grid2"><div>
 <h2>Problem &amp; motivation</h2>
 <p>Though known to affect fire behaviour, fuel moisture content (FMC) is often represented in fire spread simulations
-by a single value across the domain, neglecting variations across space and time. Multispectral data provides useful
-proxies for estimating FMC, and weather and climatology inform its temporal patterning. Existing gridded FMC products,
-like that from the National Centre for Atmospheric Research (NCAR) [1], are used as higher-fidelity simulation inputs.</p>
-<table class="t"><tr><th>Product</th><th>Resolution</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
+by a single value across the domain, neglecting variations across space and time. Existing gridded FMC products, like
+that from the National Centre for Atmospheric Research (NCAR) [1], use multispectral (MS) and meteorological data to
+produce higher-fidelity simulation inputs at a 2250m spatial resolution. With the availability of higher-resolution MS
+data and deep learning methods, we aim to produce similar maps at a spatial resolution of 30m.</p>
+<div class="tw"><table class="t"><tr><th>Product</th><th>Resolution</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
 <tr><td>NCAR [1]</td><td>2250 m, Daily</td><td>VIIRS, ABI</td><td>Both</td><td>CONUS</td></tr>
-<tr class="ours"><td>Our product</td><td>30 m, Daily</td><td>HLS</td><td>Both</td><td>California</td></tr></table>
+<tr class="ours"><td>Our product</td><td>30 m, Daily</td><td>HLS</td><td>Both</td><td>California</td></tr></table></div>
 
 <h2>Data &amp; model</h2>
 <h3>Data sources</h3>
-<table class="t"><tr><th>Source</th><th>Resolution</th><th>Variables</th></tr>
+<div class="tw"><table class="t"><tr><th>Source</th><th>Resolution</th><th>Variables</th></tr>
 <tr><td><b>HLS v2</b> [2]</td><td>30 m, 2&ndash;3 days</td><td>coastal aerosol, blue, green, red, NIR (narrow), SWIR 1, SWIR 2
 (Landsat B01&ndash;B07; Sentinel-2 B01&ndash;B04, B8A, B11, B12); cloud mask (Fmask); sun angle</td></tr>
 <tr><td><b>HRRR</b> [3]</td><td>3 km, hourly</td><td>temperature, humidity, wind, sunlight, rain</td></tr>
 <tr><td><b>FEMS</b> [4]</td><td>field sites</td><td>live (by species) and 10-hour samples</td></tr>
-<tr><td><b>LANDFIRE</b> [5]</td><td>30 m</td><td>fuel class; elevation, slope, aspect</td></tr></table>
+<tr><td><b>LANDFIRE</b> [5]</td><td>30 m</td><td>fuel class; elevation, slope, aspect</td></tr></table></div>
 <h3>Model</h3>
-<p>Field samples are sparse and rarely fall on image dates, so we do not learn moisture directly from HLS. Instead,
-<b style="color:var(--blue)">Stage A</b> (after ALISE [6]) learns salient features from HLS images alone and is then
-frozen. <b style="color:var(--orange)">Stage B</b> learns moisture from these features together with weather, fuel and terrain.</p>
+<p>FEMS field samples are sparse and do not often align temporally with HLS fly-bys, resulting in a low input-target
+alignment. So, we utilize an ALISE [6]-like framework in <b style="color:var(--blue)">Stage A</b> to first learn the
+salient features from HLS images through a self reconstruction loss. <b style="color:var(--orange)">Stage B</b> then uses
+the frozen model from <b style="color:var(--blue)">Stage A</b> to learn FMC values from its features, along with weather,
+fuel classification and terrain.</p>
 </div><div>
 <figure style="margin-top:60px"><img src="{W}/model.png" alt="Model: Stage A HLS encoder, Stage B moisture model, inference"></figure>
 </div></div>
@@ -196,14 +203,14 @@ are explainable by antecedent weather conditions in 98% of cases.</p>
 <div class="grid2"><div>
 <p><b>WRF-Fire</b> is an atmosphere-coupled wildland fire spread model. To test its sensitivity to FMC, the 2025 Canyon
 fire is simulated using three different FMC inputs: this product, NCAR's gridded map and WRF-Fire's default value of 8%.
-WRF-Fire does not consider fire suppression action, explaining all three simulations' exceedance of the CALFIRE final perimeter.</p>
-<p>In <b>future work,</b> a broader selection of fires will be simulated to further examine the model's sensitivity to
+WRF-Fire does not consider fire suppression action, explaining all three simulations' exceedance of the CALFIRE [7] final perimeter.</p>
+<p>In <b>future work,</b> a selection of fires will be simulated to further examine the model's sensitivity to
 fine-resolution FMC. Relevant fire spread metrics like rate of spread and fire intensity will be examined.</p>
 <figure style="max-width:420px;margin:18px auto"><img src="assets/aug7/aug7_map.png" alt="Our 10-hour dead fuel moisture map, 7 Aug 2025, with the Canyon Fire area"><figcaption>Our 10-hour dead fuel moisture, 7 Aug 2025 (colour scale as the 10-h maps above); the box marks the fire area.</figcaption></figure>
 </div><div>
 <h3 style="margin-top:0">Simulation outputs</h3>
 <figure><img src="{W}/canyon_grid.png" alt="Burned area at the end of the simulation for the three FMC inputs">
-<figcaption>End of the simulation, 8 Aug 2025, 16:00 PDT. Each map's background is the run's unique FMC input.
+<figcaption>Final frame @ 8 Aug 2025, 16:00 PDT. Each map's background is that run's unique FMC input.
 Every frame of all three runs: <a href="canyon.html">Canyon Fire simulations</a>.</figcaption></figure>
 </div></div>
 
@@ -216,7 +223,8 @@ Every frame of all three runs: <a href="canyon.html">Canyon Fire simulations</a>
 <li>Dowell et al. (2022). <i>Weather and Forecasting</i> 37, 1371&ndash;1395. (HRRR)</li>
 <li>USDA Forest Service. Fire Environment Mapping System (FEMS), fems.fs2c.usda.gov.</li>
 <li>Rollins (2009). <i>International Journal of Wildland Fire</i> 18, 235&ndash;249. (LANDFIRE)</li>
-<li>Dumeur, Valero &amp; Inglada (2025). <i>IEEE Transactions on Geoscience and Remote Sensing</i> 63, 1&ndash;21. (ALISE)</li></ol>
+<li>Dumeur, Valero &amp; Inglada (2025). <i>IEEE Transactions on Geoscience and Remote Sensing</i> 63, 1&ndash;21. (ALISE)</li>
+<li>CAL FIRE FRAP (2025). California Historic Fire Perimeters: Canyon Fire. (CAL FIRE)</li></ol>
 <p class="note">This research is supported by the U.S. Department of Energy (DOE), Office of Cybersecurity, Energy Security,
 and Emergency Response (CESER), under Award No. DE-CR0000069.</p>
 """
