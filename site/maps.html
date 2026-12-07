@@ -8,8 +8,8 @@
 <p class="note">Our statewide maps for every day of 2025 (shown at 500 m). Drag the slider, press play, or use the arrow keys.</p>
 <div class="viewer"><div class="controls"><button id="play">Play</button><span class="lbl" id="lbl"></span>
 <input type="range" id="day" min="0" max="364" value="218"></div>
-<div class="pair"><div><h4>Live fuel moisture</h4><img id="live" alt="live fuel moisture" style="width:100%"></div>
-<div><h4>10-hour dead fuel moisture</h4><img id="dead" alt="10-hour dead fuel moisture" style="width:100%"></div></div></div>
+<div class="pair"><div><img id="live" alt="live fuel moisture" style="width:100%"></div>
+<div><img id="dead" alt="10-hour dead fuel moisture" style="width:100%"></div></div></div>
 <script>
 const s=document.getElementById('day'),L=document.getElementById('live'),D=document.getElementById('dead'),lb=document.getElementById('lbl');
 const md=i=>{const d=new Date(Date.UTC(2025,0,1+i));return [String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0'),

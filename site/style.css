@@ -30,7 +30,7 @@ figure{margin:18px 0}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{color:var(--muted);font-size:15.5px;margin-top:6px}
 table.t{border-collapse:collapse;width:100%;font-size:16.5px}
-table.t th{color:var(--blue);text-align:left;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
+table.t th{color:var(--blue);text-align:left;vertical-align:middle;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
 table.t td{padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--soft)}
 table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(--orange);border-bottom:2px solid var(--orange)}
 .cite{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:16px 20px;margin:20px 0}
@@ -47,6 +47,6 @@ table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(-
 .controls .lbl{font-weight:700;min-width:120px;font-size:20px;color:var(--blue)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .runs{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:1500px){.runs{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){.runs{grid-template-columns:repeat(3,1fr)}}
 .runs h4,.pair h4{margin:0 0 6px;font-size:18px}
 .note{color:var(--muted);font-size:15.5px}

@@ -93,7 +93,7 @@ figure{margin:18px 0}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{color:var(--muted);font-size:15.5px;margin-top:6px}
 table.t{border-collapse:collapse;width:100%;font-size:16.5px}
-table.t th{color:var(--blue);text-align:left;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
+table.t th{color:var(--blue);text-align:left;vertical-align:middle;font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 8px}
 table.t td{padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--soft)}
 table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(--orange);border-bottom:2px solid var(--orange)}
 .cite{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:16px 20px;margin:20px 0}
@@ -110,7 +110,7 @@ table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(-
 .controls .lbl{font-weight:700;min-width:120px;font-size:20px;color:var(--blue)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .runs{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:1500px){.runs{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){.runs{grid-template-columns:repeat(3,1fr)}}
 .runs h4,.pair h4{margin:0 0 6px;font-size:18px}
 .note{color:var(--muted);font-size:15.5px}
 """
@@ -163,7 +163,7 @@ Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 by a single value across the domain, neglecting variations across space and time. Multispectral data provides useful
 proxies for estimating FMC, and weather and climatology inform its temporal patterning. Existing gridded FMC products,
 like that from the National Centre for Atmospheric Research (NCAR) [1], are used as higher-fidelity simulation inputs.</p>
-<table class="t"><tr><th>Product</th><th>Pixel (m)</th><th>Time step</th><th>Satellites</th><th>FMC</th><th>Area</th></tr>
+<table class="t"><tr><th>Product</th><th>Pixel (m)</th><th>Time step</th><th>Satellites</th><th>Live &amp; Dead (L&amp;D) FMC</th><th>Area</th></tr>
 <tr><td>NCAR [1]</td><td>2,250</td><td>Daily</td><td>VIIRS, ABI</td><td>Both</td><td>CONUS</td></tr>
 <tr class="ours"><td>Our product</td><td>30</td><td>Daily</td><td>HLS</td><td>Both</td><td>California</td></tr></table>
 
@@ -235,8 +235,8 @@ def maps():
 <p class="note">Our statewide maps for every day of 2025 (shown at 500 m). Drag the slider, press play, or use the arrow keys.</p>
 <div class="viewer"><div class="controls"><button id="play">Play</button><span class="lbl" id="lbl"></span>
 <input type="range" id="day" min="0" max="364" value="218"></div>
-<div class="pair"><div><h4>Live fuel moisture</h4><img id="live" alt="live fuel moisture" style="width:100%"></div>
-<div><h4>10-hour dead fuel moisture</h4><img id="dead" alt="10-hour dead fuel moisture" style="width:100%"></div></div></div>
+<div class="pair"><div><img id="live" alt="live fuel moisture" style="width:100%"></div>
+<div><img id="dead" alt="10-hour dead fuel moisture" style="width:100%"></div></div></div>
 <script>
 const s=document.getElementById('day'),L=document.getElementById('live'),D=document.getElementById('dead'),lb=document.getElementById('lbl');
 const md=i=>{const d=new Date(Date.UTC(2025,0,1+i));return [String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0'),
@@ -254,14 +254,14 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight'){s.value=Math.min(364,+s.
 
 
 def canyon():
-    imgs = "".join(f'<div><h4>{t}</h4><img id="r{i}" alt="{t}" style="width:100%"></div>' for i, (k, t) in enumerate(RUNS))
+    imgs = "".join(f'<div><img id="r{i}" alt="{t}" style="width:100%"></div>' for i, (k, t) in enumerate(RUNS))
     finals = " &middot; ".join(f'<a href="assets/canyon/{k}/final_4k.webp">{t}</a>' for k, t in RUNS)
     keys = json.dumps([k for k, _ in RUNS])
     body = f"""
 <h2 style="margin-top:8px">2025 Canyon Fire: WRF-Fire with three fuel moisture inputs</h2>
 <p class="note">Every frame of the three runs on the poster, kept in step: our 7 Aug map, NCAR's 7 Aug map and WRF-Fire's
-default 8 %. Each frame shows the fire on terrain (left) and over the run's own dead fuel moisture (right); the blue line is
-the CAL FIRE final perimeter. Last frame in 4K: {finals}.</p>
+default 8 %. Each frame shows the simulated burned area (dark) over the run's own dead fuel moisture on shaded terrain;
+the black line is the CAL FIRE final perimeter and the star the ignition point. Times are PDT, UTC in brackets. Last frame at high resolution: {finals}.</p>
 <div class="viewer"><div class="controls"><button id="play">Play</button><span class="lbl" id="lbl"></span>
 <input type="range" id="f" min="0" max="{N_FRAMES - 1}" value="{N_FRAMES - 1}"></div>
 <div class="runs">{imgs}</div></div>
@@ -280,7 +280,7 @@ addEventListener('keydown',e=>{{if(e.key==='ArrowRight'){{s.value=Math.min(N-1,+
 <h2>7 Aug 2025: the map behind our run</h2>
 <div class="grid2"><figure style="max-width:460px"><img src="assets/aug7/aug7_map.png" alt="Our 10-hour dead fuel moisture map, 7 Aug 2025">
 <figcaption>Our 10-hour dead fuel moisture on 7 Aug 2025, the Canyon Fire's first day; the box marks the fire area.</figcaption></figure>
-<figure><img src="assets/maps/live/0807.webp" alt="Live fuel moisture, 7 Aug 2025"><figcaption>Live fuel moisture on the same day.</figcaption></figure></div>
+<figure style="max-width:460px"><img src="assets/maps/live/0807.webp" alt="Live fuel moisture, 7 Aug 2025"><figcaption>Live fuel moisture on the same day.</figcaption></figure></div>
 """ + cite_box()
     return page("Canyon Fire simulations", "canyon.html", body)
 

@@ -3,7 +3,7 @@
     python tools/build_assets.py ORIG_DIR [--jobs 8]
 
 ORIG_DIR layout (kept out of this repository; backed up with its checksums on FEMS branch backup-data):
-    maps/live/MMDD.webp, maps/dead10h/MMDD.webp     365 daily statewide maps each, 2025
+    maps/live/MMDD.png, maps/dead10h/MMDD.png       365 daily statewide maps each, 2025
     canyon/{our_map,ncar_map,0.08}/NNNN.png          Canyon Fire frames, the 3 runs on the poster
     canyon_4k/{our_map,ncar_map,0.08}.png            last frame (8 Aug 23:00 UTC) at 3840 x 2160
     aug7/aug7_map.png                                the poster's 7 Aug map
@@ -32,8 +32,8 @@ CANYON = {"our_map": "ours", "ncar_map": "ncar", "0.08": "wrf_default_8"}   # or
 def jobs_list(orig):
     j = []
     for kind in ("live", "dead10h"):
-        for f in sorted((orig / "maps" / kind).glob("*.webp")):
-            j.append((f, SITE / "assets/maps" / kind / f.name, 1.0))
+        for f in sorted((orig / "maps" / kind).glob("*.png")):
+            j.append((f, SITE / "assets/maps" / kind / (f.stem + ".webp"), 1.0))
     for src, dst in CANYON.items():
         for f in sorted((orig / "canyon" / src).glob("*.png")):
             j.append((f, SITE / "assets/canyon" / dst / (f.stem + ".webp"), 1.0))
