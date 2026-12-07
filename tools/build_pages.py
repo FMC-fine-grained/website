@@ -1,6 +1,8 @@
 """Write the website's pages from tools/citation.json (run after build_assets.py; it refreshes SHA256SUMS.txt).
 
-    python tools/build_pages.py [--poster-pdf PATH]
+    python tools/build_pages.py
+
+The poster PDF is not published on the site (owner, 2026-12-07).
 
 site/index.html   the poster as a web page (text from the poster's LaTeX, figures cut from the poster)
 site/maps.html    every 2025 daily statewide map, live and 10-hour dead fuel moisture
@@ -154,8 +156,7 @@ Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 <sup>3</sup>The Analytical Moose &nbsp; <sup>*</sup>Corresponding authors</div>
 <div class="affil"><sup>*</sup>willaega@buffalo.edu, utkarsh.kumar@utsa.edu</div>
 <div class="chips"><a class="chip o" href="maps.html">Daily maps, 2025</a><a class="chip o" href="canyon.html">Canyon Fire simulations</a>
-<a class="chip" href="#evaluation">Evaluation</a><a class="chip" href="assets/poster/poster.pdf">Poster (PDF)</a>
-<a class="chip" href="#cite">Cite</a></div></section>
+<a class="chip" href="#evaluation">Evaluation</a><a class="chip" href="#cite">Cite</a></div></section>
 
 <div class="grid2"><div>
 <h2>Problem &amp; motivation</h2>
@@ -288,15 +289,11 @@ addEventListener('keydown',e=>{{if(e.key==='ArrowRight'){{s.value=Math.min(N-1,+
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--poster-pdf", type=Path)
-    a = ap.parse_args()
+    argparse.ArgumentParser().parse_args()
     (SITE / "fonts").mkdir(parents=True, exist_ok=True)
     for n in ("Regular", "Semibold", "Bold"):
         (SITE / "fonts" / f"SourceSans3-{n}.otf").write_bytes((FONTS / f"SourceSans3-{n}.otf").read_bytes())
-    if a.poster_pdf:
-        (SITE / "assets/poster").mkdir(parents=True, exist_ok=True)
-        (SITE / "assets/poster/poster.pdf").write_bytes(a.poster_pdf.read_bytes())
+    (SITE / "assets/poster/poster.pdf").unlink(missing_ok=True)   # the poster PDF is not published
     (SITE / "style.css").write_text(CSS)
     (SITE / "index.html").write_text(index())
     (SITE / "maps.html").write_text(maps())
