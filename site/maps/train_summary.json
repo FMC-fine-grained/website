@@ -1,0 +1,71 @@
+{
+ "stage_a": {
+  "epochs": 98,
+  "best_epoch": 82,
+  "best_val": 0.0119410553928212,
+  "hours": 8.408434360292222
+ },
+ "stage_b": {
+  "history_epochs": 12,
+  "kept_epoch": 2,
+  "train_rows": 35327,
+  "val_rows": 6658,
+  "fold_epochs": [
+   [
+    19,
+    19,
+    24
+   ],
+   [
+    12,
+    16,
+    17
+   ],
+   [
+    18,
+    25,
+    25
+   ],
+   [
+    16,
+    14,
+    17
+   ],
+   [
+    12,
+    14,
+    12
+   ]
+  ],
+  "fold_minutes": [
+   3.631028922398885,
+   2.7151670734087627,
+   3.9973660747210187,
+   3.011663536230723,
+   2.62030926545461
+  ],
+  "gates": [
+   [
+    1.015,
+    1.018,
+    0.876
+   ],
+   [
+    1.103,
+    1.043,
+    1.057
+   ]
+  ]
+ },
+ "scores": {
+  "live|one model": 26.92,
+  "live|HLS switched off": 27.12,
+  "live|weather switched off": 28.9,
+  "live|climatology": 29.54,
+  "10h|one model": 4.78,
+  "10h|HLS switched off": 4.76,
+  "10h|weather switched off": 5.44,
+  "10h|physics, terrain-adjusted": 5.64,
+  "10h|physics, HRRR cell": 5.7
+ }
+}

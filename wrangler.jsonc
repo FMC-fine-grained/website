@@ -1,0 +1,18 @@
+// Cloudflare Worker that serves the website (owner, 2026-12-03: host on Cloudflare, repo private).
+// No build step: everything under site/ is already built and committed (fems_hls/fusion/site_l.py writes it).
+//   site/index.html        the fuel-moisture page
+//   site/dashboard/        the earlier LANDFIRE / FEMS EDA dashboard
+// worker/index.js runs first for /video/* only and adds byte-range (206) answers, which Safari / iOS need to play
+// video; every other file is served straight from the assets.
+// Deploy: the repository is connected in the Cloudflare dashboard (branch main, build command empty, deploy command
+// `npx wrangler deploy`). Do not store a Cloudflare API token in this repository or on the shared training machine.
+{
+  "name": "fems",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"]
+  }
+}

@@ -1,0 +1,263 @@
+{
+ "folds": 5,
+ "rows": [
+  {
+   "scope": "all years",
+   "kind": "live",
+   "model": "one model (HLS + weather)",
+   "cells": 319,
+   "n": 41351,
+   "rmse": 26.922689338267944,
+   "mae": 16.734068565747247,
+   "bias": -0.8045137641642419,
+   "r2": 0.5863221531383387
+  },
+  {
+   "scope": "all years",
+   "kind": "live",
+   "model": "climatology",
+   "cells": 319,
+   "n": 41351,
+   "rmse": 29.540658071936406,
+   "mae": 18.995773726372807,
+   "bias": -0.5646684762003717,
+   "r2": 0.5019582893933412
+  },
+  {
+   "scope": "all years",
+   "kind": "live",
+   "model": "one model, weather switched off",
+   "cells": 319,
+   "n": 41351,
+   "rmse": 28.900519956407123,
+   "mae": 18.424360998824632,
+   "bias": -0.6893803436315163,
+   "r2": 0.5233092801829665
+  },
+  {
+   "scope": "all years",
+   "kind": "live",
+   "model": "one model, HLS switched off",
+   "cells": 319,
+   "n": 41351,
+   "rmse": 27.120563807434127,
+   "mae": 16.829137099548532,
+   "bias": -1.3560283510831872,
+   "r2": 0.5802189667833191
+  },
+  {
+   "scope": "all years",
+   "kind": "dead",
+   "model": "one model (HLS + weather)",
+   "cells": 23,
+   "n": 634,
+   "rmse": 4.775704950693024,
+   "mae": 3.0737405385203918,
+   "bias": 0.05277497080222293,
+   "r2": 0.25017392239917013
+  },
+  {
+   "scope": "all years",
+   "kind": "dead",
+   "model": "physics fuel stick, adjusted to the pixel",
+   "cells": 23,
+   "n": 634,
+   "rmse": 5.636290707985367,
+   "mae": 3.7320620109907083,
+   "bias": 0.3932082188242242,
+   "r2": -0.04441315891460018
+  },
+  {
+   "scope": "all years",
+   "kind": "dead",
+   "model": "physics fuel stick, HRRR cell",
+   "cells": 23,
+   "n": 634,
+   "rmse": 5.699863151378393,
+   "mae": 3.7983735283391336,
+   "bias": 0.7238241649952597,
+   "r2": -0.06810616688208149
+  },
+  {
+   "scope": "all years",
+   "kind": "dead",
+   "model": "one model, weather switched off",
+   "cells": 23,
+   "n": 634,
+   "rmse": 5.442676859254643,
+   "mae": 3.5351462937634412,
+   "bias": -0.011772263948056423,
+   "r2": 0.026108297714043105
+  },
+  {
+   "scope": "all years",
+   "kind": "dead",
+   "model": "one model, HLS switched off",
+   "cells": 23,
+   "n": 634,
+   "rmse": 4.759798306462654,
+   "mae": 3.0581276242138835,
+   "bias": 0.21400795652287244,
+   "r2": 0.25516055935823945
+  },
+  {
+   "scope": "2025",
+   "kind": "live",
+   "model": "one model (HLS + weather)",
+   "cells": 225,
+   "n": 4307,
+   "rmse": 29.941898263638173,
+   "mae": 17.846377904496578,
+   "bias": -1.0998788091013614,
+   "r2": 0.5113424280383394
+  },
+  {
+   "scope": "2025",
+   "kind": "live",
+   "model": "climatology",
+   "cells": 225,
+   "n": 4307,
+   "rmse": 32.126935138052,
+   "mae": 19.993343703875446,
+   "bias": -0.3843165054710286,
+   "r2": 0.43741964220277796
+  },
+  {
+   "scope": "2025",
+   "kind": "live",
+   "model": "one model, weather switched off",
+   "cells": 225,
+   "n": 4307,
+   "rmse": 31.294548112109855,
+   "mae": 19.18887336630384,
+   "bias": -1.1280264159875664,
+   "r2": 0.4661941344698518
+  },
+  {
+   "scope": "2025",
+   "kind": "live",
+   "model": "one model, HLS switched off",
+   "cells": 225,
+   "n": 4307,
+   "rmse": 30.019866694589172,
+   "mae": 17.904203313631932,
+   "bias": -1.4293705335589348,
+   "r2": 0.5087941948119575
+  },
+  {
+   "scope": "2025",
+   "kind": "dead",
+   "model": "one model (HLS + weather)",
+   "cells": 10,
+   "n": 43,
+   "rmse": 4.625451888139005,
+   "mae": 3.927718294942102,
+   "bias": 1.1812760590398037,
+   "r2": 0.3173536777141128
+  },
+  {
+   "scope": "2025",
+   "kind": "dead",
+   "model": "physics fuel stick, adjusted to the pixel",
+   "cells": 10,
+   "n": 43,
+   "rmse": 4.597049308485168,
+   "mae": 3.821466350111851,
+   "bias": 1.2082004751161088,
+   "r2": 0.3257115152645308
+  },
+  {
+   "scope": "2025",
+   "kind": "dead",
+   "model": "physics fuel stick, HRRR cell",
+   "cells": 10,
+   "n": 43,
+   "rmse": 4.863853011177652,
+   "mae": 4.095338980652566,
+   "bias": 1.8154176760828773,
+   "r2": 0.24517147732383193
+  },
+  {
+   "scope": "2025",
+   "kind": "dead",
+   "model": "one model, weather switched off",
+   "cells": 10,
+   "n": 43,
+   "rmse": 5.804466751225481,
+   "mae": 4.58246840632239,
+   "bias": 1.8966700513972794,
+   "r2": -0.07500893654346097
+  },
+  {
+   "scope": "2025",
+   "kind": "dead",
+   "model": "one model, HLS switched off",
+   "cells": 10,
+   "n": 43,
+   "rmse": 4.127388440671795,
+   "mae": 3.4750487524964098,
+   "bias": 0.7372607113594235,
+   "r2": 0.45645174486222173
+  }
+ ],
+ "cover90": {
+  "all years|live": 0.8999782351091872,
+  "all years|dead": 0.6356466876971609,
+  "2025|live": 0.8832133735778964,
+  "2025|dead": 0.3488372093023256
+ },
+ "cells_better_live": {
+  "cells": 294,
+  "share": 0.7993197278911565,
+  "median_gain": 2.157544070034872
+ },
+ "cells_better_dead": {
+  "cells": 16,
+  "share": 0.8125,
+  "median_gain": 1.1065102628422636
+ },
+ "series": [
+  {
+   "name": "94",
+   "tile": "11SMT"
+  },
+  {
+   "name": "1321",
+   "tile": "11SMT"
+  },
+  {
+   "name": "1000",
+   "tile": "11SMT"
+  },
+  {
+   "name": "864",
+   "tile": "11SLU"
+  },
+  {
+   "name": "1283",
+   "tile": "11SKU"
+  },
+  {
+   "name": "1034",
+   "tile": "11SKU"
+  }
+ ],
+ "map_check": {
+  "dead10h": {
+   "labels": 43,
+   "mapped": 43,
+   "stations": 10,
+   "rmse_map": 3.8115146839605,
+   "bias": 1.122558139534884,
+   "sd_labels": 5.664555981089907
+  },
+  "live": {
+   "labels": 4307,
+   "mapped": 3595,
+   "stations": 186,
+   "rmse_map": 38.974503698482785,
+   "bias": -10.475403260083448,
+   "sd_labels": 42.85082000739173
+  }
+ }
+}

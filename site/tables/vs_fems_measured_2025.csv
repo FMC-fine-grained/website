@@ -1,0 +1,5 @@
+kind,pairs,samples,sites,stations,measured_mean,fems_rmse,fems_bias,fems_r,ours_rmse,ours_bias,ours_r
+10-h dead,all pairs within 10 km,33,6,6,5.65,9.35,7.24,0.43,5.86,3.27,0.56
+10-h dead,pairs within 2 km,8,2,2,3.12,9.11,8.63,0.58,3.95,2.38,0.48
+live (FEMS woody),all pairs within 10 km,2602,139,107,96.58,49.94,-25.04,0.29,37.96,-9.37,0.47
+live (FEMS woody),pairs within 2 km,626,38,37,99.27,46.67,-26.03,0.20,33.09,-10.74,0.35
