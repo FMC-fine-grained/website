@@ -53,3 +53,12 @@ table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(-
 @media(min-width:760px){.runs{grid-template-columns:repeat(3,1fr)}}
 .runs h4,.pair h4{margin:0 0 6px;font-size:18px}
 .note{color:var(--muted);font-size:15.5px}
+.hl{display:flex;gap:32px;align-items:flex-start;justify-content:space-between}
+.hl>div:first-child{flex:1;min-width:0}
+.logos{display:flex;gap:24px;align-items:center;flex:none;margin-top:10px}
+.logos img{height:76px;width:auto;display:block}
+.logos img.ub{height:62px}
+.doe{display:block;height:64px;width:auto;margin:12px 0 0}
+.flogos{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.flogos img{height:40px;width:auto;display:block}
+@media(max-width:900px){.hl{flex-direction:column;gap:14px}.logos{gap:18px;margin-top:0}.logos img{height:54px}.logos img.ub{height:44px}.doe{height:48px}}

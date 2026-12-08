@@ -114,7 +114,25 @@ table.t tr.ours td{font-weight:700;background:#fff1eb;border-top:2px solid var(-
 @media(min-width:760px){.runs{grid-template-columns:repeat(3,1fr)}}
 .runs h4,.pair h4{margin:0 0 6px;font-size:18px}
 .note{color:var(--muted);font-size:15.5px}
+.hl{display:flex;gap:32px;align-items:flex-start;justify-content:space-between}
+.hl>div:first-child{flex:1;min-width:0}
+.logos{display:flex;gap:24px;align-items:center;flex:none;margin-top:10px}
+.logos img{height:76px;width:auto;display:block}
+.logos img.ub{height:62px}
+.doe{display:block;height:64px;width:auto;margin:12px 0 0}
+.flogos{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.flogos img{height:40px;width:auto;display:block}
+@media(max-width:900px){.hl{flex-direction:column;gap:14px}.logos{gap:18px;margin-top:0}.logos img{height:54px}.logos img.ub{height:44px}.doe{height:48px}}
 """
+
+
+LOGOS = [("utsa", "The University of Texas at San Antonio"), ("ub", "University at Buffalo"),
+         ("moose", "The Analytical Moose")]
+DOE = '<img class="doe" src="assets/logos/doe.png" alt="U.S. Department of Energy">'
+
+
+def logo_imgs(names=LOGOS):
+    return "".join(f'<img class="{k}" src="assets/logos/{k}.png" alt="{t}">' for k, t in names)
 
 
 def page(title, active, body):
@@ -127,7 +145,7 @@ def page(title, active, body):
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="in"><a class="brand" href="index.html">Fine-grained fuel moisture</a><nav>{links}</nav></div></header>
 <main>{body}
-<div class="foot">{cite_line()}<br>All images on this site are watermarked and listed with their SHA-256 checksums in
+<div class="foot">{"" if active == "index.html" else '<div class="flogos">' + logo_imgs(LOGOS + [("doe", "U.S. Department of Energy")]) + "</div>"}{cite_line()}<br>All maps, figures and frames on this site are watermarked and listed with their SHA-256 checksums in
 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Licence <a href="{C['license_url']}">{C['license']}</a>: reuse is welcome with
 attribution, as in the citation above.</div></main></body></html>
 """
@@ -149,12 +167,13 @@ def cite_box():
 def index():
     W = "assets/poster"
     body = f"""
-<section class="hero"><h1>{html.escape(C['title'])}</h1>
+<section class="hero"><div class="hl"><div><h1>{html.escape(C['title'])}</h1>
 <div class="authors">Willa B. Egan<sup>1*</sup> &nbsp; Utkarsh Kumar<sup>2*</sup> &nbsp; Rachael Brady<sup>3</sup> &nbsp;
 Jinjun Xiong<sup>2</sup> &nbsp; Negar Elhami-Khorasani<sup>1</sup></div>
 <div class="affil"><sup>1</sup>University at Buffalo &nbsp; <sup>2</sup>University of Texas at San Antonio &nbsp;
 <sup>3</sup>The Analytical Moose &nbsp; <sup>*</sup>Corresponding authors</div>
-<div class="affil"><sup>*</sup>willaega@buffalo.edu, utkarsh.kumar@utsa.edu</div>
+<div class="affil"><sup>*</sup>willaega@buffalo.edu, utkarsh.kumar@utsa.edu</div></div>
+<div class="logos">{logo_imgs()}</div></div>
 <div class="chips"><a class="chip o" href="maps.html">Daily maps, 2025</a><a class="chip o" href="canyon.html">Canyon Fire simulations</a>
 <a class="chip" href="#evaluation">Evaluation</a><a class="chip" href="#cite">Cite</a></div></section>
 
@@ -228,6 +247,7 @@ Every frame of all three runs: <a href="canyon.html">Canyon Fire simulations</a>
 <li>CAL FIRE FRAP (2025). California Historic Fire Perimeters: Canyon Fire. (CAL FIRE)</li></ol>
 <p class="note">This research is supported by the U.S. Department of Energy (DOE), Office of Cybersecurity, Energy Security,
 and Emergency Response (CESER), under Award No. DE-CR0000069.</p>
+{DOE}
 """
     return page(C["title"], "index.html", body)
 
