@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_assets  # noqa: E402
+import watermark  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -24,6 +25,29 @@ FONTS = Path("/home/csgrad/utkarshk/.TinyTeX/texmf-dist/fonts/opentype/adobe/sou
 C = json.loads((ROOT / "tools" / "citation.json").read_text())
 N_FRAMES = len(list((SITE / "assets/canyon/ours").glob("0*.webp")))
 RUNS = [("ours", "Our map, 7 Aug"), ("ncar", "NCAR map, 7 Aug"), ("wrf_default_8", "WRF default 8 %")]
+
+
+WEB_MAX = 2000   # longest side of the copies shown in pages (iOS Safari drops pages whose images decode too large)
+
+
+def web(rel):
+    """Path of a web-sized copy of a (watermarked) site image: longest side <= WEB_MAX, WebP. The page shows the copy
+    and links the full-resolution file. Images already small enough are used as they are."""
+    from PIL import Image
+    src = SITE / rel
+    im = Image.open(src)
+    if max(im.size) <= WEB_MAX:
+        return rel
+    dst = src.with_name(src.stem + "_web.webp")
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+        k = WEB_MAX / max(im.size)
+        watermark.save(im.convert("RGB").resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), dst, 92)
+    return dst.relative_to(SITE).as_posix()
+
+
+def fig(rel, alt):
+    """<a><img></a> showing the web copy and linking the full-resolution image."""
+    return f'<a href="{rel}"><img src="{web(rel)}" alt="{alt}"></a>'
 
 
 def doi_text():
@@ -203,11 +227,11 @@ salient features from HLS images through a self reconstruction loss. <b style="c
 the frozen model from <b style="color:var(--blue)">Stage A</b> to learn FMC values from its features, along with weather,
 fuel classification and terrain.</p>
 </div><div>
-<figure style="margin-top:60px"><img src="{W}/model.png" alt="Model: Stage A HLS encoder, Stage B moisture model, inference"></figure>
+<figure style="margin-top:60px">{fig(W + "/model.png", "Model: Stage A HLS encoder, Stage B moisture model, inference")}</figure>
 </div></div>
 
 <h2>Gridded product</h2>
-<figure><img src="{W}/maps_grid.png" alt="10-hour dead fuel moisture around the March storm and live fuel moisture through the fire season"></figure>
+<figure>{fig(W + "/maps_grid.png", "10-hour dead fuel moisture around the March storm and live fuel moisture through the fire season")}</figure>
 <p class="note">Every day of 2025, live and 10-hour dead fuel moisture: <a href="maps.html">daily maps</a>.</p>
 
 <h2 id="evaluation">Evaluation</h2>
@@ -216,7 +240,7 @@ spring, then drying down through the summer and into fall. 10-h DFM is susceptib
 its mean values also experience a summer drying period.</p>
 <p><b>Daily variations</b> for both are considered reasonable if under 10 percentage points. Variations higher than this
 are explainable by antecedent weather conditions in 98% of cases.</p>
-<figure><a href="assets/evaluation/results.png"><img src="assets/evaluation/results.png" alt="Evaluation: California means and field samples, 2025; day-to-day jumps"></a>
+<figure>{fig("assets/evaluation/results.png", "Evaluation: California means and field samples, 2025; day-to-day jumps")}
 <figcaption>Click for the full-resolution figure.</figcaption></figure>
 
 <h2>Case study: 2025 Canyon Fire</h2>
@@ -229,7 +253,7 @@ fine-resolution FMC. Relevant fire spread metrics like rate of spread and fire i
 <figure style="max-width:420px;margin:18px auto"><img src="assets/aug7/aug7_map.png" alt="Our 10-hour dead fuel moisture map, 7 Aug 2025, with the Canyon Fire area"><figcaption>Our 10-hour dead fuel moisture, 7 Aug 2025 (colour scale as the 10-h maps above); the box marks the fire area.</figcaption></figure>
 </div><div>
 <h3 style="margin-top:0">Simulation outputs</h3>
-<figure><img src="{W}/canyon_grid.png" alt="Burned area at the end of the simulation for the three FMC inputs">
+<figure>{fig(W + "/canyon_grid.png", "Burned area at the end of the simulation for the three FMC inputs")}
 <figcaption>Final frame @ 8 Aug 2025, 16:00 PDT. Each map's background is that run's unique FMC input.
 Every frame of all three runs: <a href="canyon.html">Canyon Fire simulations</a>.</figcaption></figure>
 </div></div>
